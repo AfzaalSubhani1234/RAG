@@ -156,19 +156,32 @@ def main():
     # Step 3: Store embeddings
     store_chunks(chunks)
 
-    # Step 4: Ask question
-    question = "Where is Bestway Hospital located?"
+    print("\nHospital RAG Assistant is ready!")
+    print("Type 'exit' to stop.\n")
 
-    # Step 5: Retrieve relevant information
-    retrieved_data = retrieve_chunks(question)
+    # Step 4: Interactive question loop
+    while True:
 
-    context = "\n".join(retrieved_data)
+        question = input("Enter your question: ").strip()
 
-    # Step 6: Generate answer
-    answer = generate_answer(question, context)
+        if question.lower() == "exit":
+            print("Goodbye!")
+            break
 
-    print("\nQuestion:", question)
-    print("\nAI Answer:", answer)
+        if not question:
+            print("Please enter a question.")
+            continue
+
+        # Step 5: Retrieve relevant information
+        retrieved_data = retrieve_chunks(question)
+
+        context = "\n".join(retrieved_data)
+
+        # Step 6: Generate answer
+        answer = generate_answer(question, context)
+
+        print("\nAI Answer:", answer)
+        print("\n" + "-" * 50)
 
 
 if __name__ == "__main__":
